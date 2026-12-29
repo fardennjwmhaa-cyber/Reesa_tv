@@ -30,7 +30,7 @@ jobs:
 
       - name: Extract ZIP
         run: |
-          unzip -q REESA_TV_GitHub_Build_Project.zip
+          unzip -o -q REESA_TV_GitHub_Build_Project.zip
 
       - name: Find project
         run: |
