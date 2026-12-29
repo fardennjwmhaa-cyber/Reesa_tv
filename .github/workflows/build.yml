@@ -33,10 +33,15 @@ jobs:
           unzip -o -q REESA_TV_GitHub_Build_Project.zip
 
       - name: Find project
+        shell: bash
         run: |
-          PROJECT_DIR=$(find source -name settings.gradle -printf '%h\n' | head -n 1)
-          echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
-
+          PROJECT_DIR=$(find . -type f \( -name settings.gradle -o -name settings.gradle.kts \) -printf '%h\n' | head -n 1)
+          if [ -z "$PROJECT_DIR" ]; then
+            echo "Gradle project not found"
+            exit 1
+          fi
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          echo "Found project: $PROJECT_DIR"
       - name: Build APK
         run: gradle -p "$PROJECT_DIR" assembleDebug
 
